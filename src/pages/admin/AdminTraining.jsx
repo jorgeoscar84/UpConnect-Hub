@@ -13,17 +13,37 @@ import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 
-const TYPES = [
-  { value: 'webinar', label: 'Webinar' },
-  { value: 'workshop', label: 'Workshop' },
-  { value: 'demo', label: 'Demo' },
-  { value: 'onboarding', label: 'Onboarding' },
-  { value: 'other', label: 'Otro' },
+const CATEGORIES = [
+  { value: 'presentation', label: 'Presentación', color: '#f97316' }, // orange-500
+  { value: 'technical', label: 'Técnico', color: '#a855f7' }, // purple-500
+  { value: 'demo', label: 'Demo Software', color: '#3b82f6' }, // blue-500
+  { value: 'onboarding', label: 'Onboarding', color: '#10b981' }, // emerald-500
+  { value: 'leadership', label: 'Liderazgo', color: '#ef4444' }, // red-500
+];
+
+const LEVELS = [
+  { value: 'all', label: 'Todos los niveles' },
+  { value: 'aspirante', label: 'Aspirante' },
+  { value: 'bronce', label: 'Bronce' },
+  { value: 'plata', label: 'Plata' },
+  { value: 'oro', label: 'Oro' },
+  { value: 'platino', label: 'Platino' },
+  { value: 'diamante', label: 'Diamante' },
+];
+
+const COLORS = [
+  { name: 'Naranja', value: '#f97316' },
+  { name: 'Púrpura', value: '#a855f7' },
+  { name: 'Azul', value: '#3b82f6' },
+  { name: 'Verde', value: '#10b981' },
+  { name: 'Rojo', value: '#ef4444' },
+  { name: 'Gris', value: '#64748b' },
 ];
 
 const EMPTY = {
   title: '', description: '', date: '', duration_minutes: 60,
-  type: 'webinar', meet_url: '', recording_url: '',
+  category: 'presentation', target_level: 'all', color_tag: '#f97316',
+  meet_url: '', recording_url: '',
   is_recurring: false, product: '', max_attendees: null
 };
 
@@ -119,11 +139,18 @@ export default function AdminTraining() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap mb-0.5">
                   <p className="font-medium text-[13px] leading-none">{e.title}</p>
-                  <Badge variant="secondary" className="text-[9px] px-1.2 py-0 h-3.5 font-normal uppercase tracking-tight">
-                    {TYPES.find(t => t.value === e.type)?.label || e.type}
+                  <div 
+                    className="w-2 h-2 rounded-full shrink-0" 
+                    style={{ backgroundColor: e.color_tag || '#64748b' }}
+                  />
+                  <Badge variant="secondary" className="text-[9px] px-1.2 py-0 h-3.5 font-normal uppercase tracking-tight bg-muted/50 border-border/40">
+                    {CATEGORIES.find(c => c.value === e.category)?.label || e.category}
+                  </Badge>
+                  <Badge variant="outline" className="text-[9px] px-1.2 py-0 h-3.5 font-normal border-primary/20 text-primary uppercase tracking-tight">
+                    {LEVELS.find(l => l.value === e.target_level)?.label || e.target_level}
                   </Badge>
                   <div className="flex items-center gap-2 ml-auto pr-2">
-                    <Switch checked={e.is_recurring} onCheckedChange={() => toggleRecurring(e)} className="scale-[0.65] data-[state=checked]:bg-orange-500" />
+                    <Switch checked={e.is_recurring} onCheckedChange={() => toggleRecurring(e)} className="scale-[0.65] data-[state=checked]:bg-primary" />
                     <span className="text-[10px] text-muted-foreground uppercase tracking-tight">{e.is_recurring ? 'On' : 'Off'}</span>
                   </div>
                   {e.product && (
@@ -166,14 +193,39 @@ export default function AdminTraining() {
               <Label>Título *</Label>
               <Input value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} className="mt-1" />
             </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <Label>Categoría</Label>
+                <Select value={form.category} onValueChange={v => setForm({ ...form, category: v, color_tag: CATEGORIES.find(c => c.value === v)?.color || form.color_tag })}>
+                  <SelectTrigger className="mt-1 h-8 text-xs"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {CATEGORIES.map(c => <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label>Nivel Sugerido</Label>
+                <Select value={form.target_level} onValueChange={v => setForm({ ...form, target_level: v })}>
+                  <SelectTrigger className="mt-1 h-8 text-xs"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {LEVELS.map(l => <SelectItem key={l.value} value={l.value}>{l.label}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
             <div>
-              <Label>Tipo</Label>
-              <Select value={form.type} onValueChange={v => setForm({ ...form, type: v })}>
-                <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  {TYPES.map(t => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}
-                </SelectContent>
-              </Select>
+              <Label>Color del Tag</Label>
+              <div className="flex gap-2 mt-1.5 flex-wrap">
+                {COLORS.map(c => (
+                  <button
+                    key={c.value}
+                    onClick={() => setForm({ ...form, color_tag: c.value })}
+                    className={`w-6 h-6 rounded-full border-2 transition-transform ${form.color_tag === c.value ? 'border-foreground scale-110' : 'border-transparent hover:scale-105'}`}
+                    style={{ backgroundColor: c.value }}
+                    title={c.name}
+                  />
+                ))}
+              </div>
             </div>
             <div>
               <Label>Descripción</Label>

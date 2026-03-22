@@ -148,7 +148,13 @@ export const base44 = {
       window.location.reload();
     }
   },
-  entities: entitiesProxy,
+  entities: {
+    ...entitiesProxy,
+    TrainingEvent: entitiesProxy.TrainingEvent,
+    Announcement: entitiesProxy.Announcement,
+    Video: entitiesProxy.Video,
+    Resource: entitiesProxy.Resource
+  },
   integrations: {
     Core: {
       async UploadFile({ file }) {
