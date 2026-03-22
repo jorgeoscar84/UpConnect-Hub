@@ -1,0 +1,56 @@
+{
+  "name": "Module",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo del m\u00f3dulo"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descripci\u00f3n breve"
+    },
+    "icon": {
+      "type": "string",
+      "description": "Nombre del icono Lucide"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "link",
+        "embedded",
+        "videos",
+        "brochures",
+        "calendar",
+        "tools",
+        "announcements"
+      ],
+      "description": "Tipo de m\u00f3dulo"
+    },
+    "url": {
+      "type": "string",
+      "description": "URL externa si aplica"
+    },
+    "is_visible": {
+      "type": "boolean",
+      "default": true,
+      "description": "Visible para distribuidores"
+    },
+    "order": {
+      "type": "number",
+      "description": "Orden de aparici\u00f3n"
+    },
+    "color": {
+      "type": "string",
+      "description": "Color de acento del m\u00f3dulo"
+    },
+    "badge": {
+      "type": "string",
+      "description": "Badge/etiqueta opcional (Nuevo, Pro, etc)"
+    }
+  },
+  "required": [
+    "title",
+    "type"
+  ]
+}

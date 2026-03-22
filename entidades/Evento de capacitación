@@ -1,0 +1,61 @@
+{
+  "name": "TrainingEvent",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_minutes": {
+      "type": "number"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "webinar",
+        "workshop",
+        "demo",
+        "onboarding",
+        "other"
+      ],
+      "default": "webinar"
+    },
+    "meet_url": {
+      "type": "string",
+      "description": "Link de reuni\u00f3n virtual"
+    },
+    "recording_url": {
+      "type": "string",
+      "description": "Grabaci\u00f3n posterior"
+    },
+    "is_recurring": {
+      "type": "boolean",
+      "default": false
+    },
+    "recurrence": {
+      "type": "string",
+      "enum": [
+        "weekly",
+        "biweekly",
+        "monthly"
+      ]
+    },
+    "max_attendees": {
+      "type": "number"
+    },
+    "product": {
+      "type": "string",
+      "description": "Producto al que aplica"
+    }
+  },
+  "required": [
+    "title",
+    "date"
+  ]
+}

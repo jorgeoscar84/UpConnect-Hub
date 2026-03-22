@@ -1,0 +1,44 @@
+{
+  "name": "ToolLink",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "sales",
+        "technical",
+        "admin",
+        "marketing",
+        "other"
+      ],
+      "default": "other"
+    },
+    "is_embedded": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_visible": {
+      "type": "boolean",
+      "default": true
+    },
+    "order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "name",
+    "url"
+  ]
+}

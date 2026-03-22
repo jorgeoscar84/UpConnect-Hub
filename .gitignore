@@ -1,0 +1,50 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Runtime data
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+.vite
+
+# Editor/OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Build/Temp
+build_log.txt
+vite_log.txt
+vite_log2.txt
+*.txt.bak
+*.tmp
+
+# Agent data (Optional, but often excluded from source)
+.gemini
+brain
+.agents
+.agent
+_agents
+_agent
+
+# Project specific artifacts
+estructura_proyecto.md
+plataforma-socios-código.txt
+extract_configs.js
+parse.js
+build_log.txt
